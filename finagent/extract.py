@@ -13,6 +13,7 @@ import pymupdf
 
 MAX_WORDS = 120        # paragraph region size
 RULE_GAP = 90          # largest gap in points between two rules of one table
+CELL_GAP = 0.35        # gap between table cells, as a share of text height; a space is about 0.2
 LABEL_GAP = 45         # largest gap in points between labels of one chart
 NUMBER = re.compile(r"\d")
 
@@ -69,7 +70,7 @@ def table_text(words):
         line = row[0][4]
         for before, after in zip(row, row[1:]):
             gap = after[0] - before[2]
-            line += (" | " if gap > 0.8 * (after[3] - after[1]) else " ") + after[4]
+            line += (" | " if gap > CELL_GAP * (after[3] - after[1]) else " ") + after[4]
         lines.append(clean(line))
     return "\n".join(lines)
 

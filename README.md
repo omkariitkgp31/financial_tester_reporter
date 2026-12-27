@@ -19,7 +19,7 @@ the top 3 for 21. It was tuned on those questions, so this is not a final score.
 | 2. Choose two annual reports | Done |
 | 3. Write the questions (30 development, 20 locked) | 30 development questions done, checked by an AI assistant but not by a person; locked set not written |
 | 4. Extraction and BM25 search | Done |
-| 5. Fixed pipeline (baseline) | In progress: calculator and model client done |
+| 5. Fixed pipeline (baseline) | In progress: pipeline works; scorer and baseline run to come |
 | 6. MCP tools, then the agent | Not started |
 | 7. Compare, then fix the biggest failure group | Not started |
 | 8. Locked test and final results | Not started |
@@ -41,6 +41,12 @@ uv sync
 uv run python -m finagent.extract infosys-ar-25.pdf build/infosys.jsonl
 uv run python -m finagent.eval_search data/dev/questions.jsonl build/infosys.jsonl
 uv run pytest
+```
+
+With the model server running, ask the pipeline a question:
+
+```
+uv run python -m finagent.pipeline --ask "What was revenue in FY25?" build/infosys.jsonl
 ```
 
 ## Rules for a fair test

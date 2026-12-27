@@ -26,6 +26,10 @@ class ModelError(RuntimeError):
     """The model could not be reached, or its reply cannot be used."""
 
 
+class ServerError(ModelError):
+    """Ollama is not running or refused the request: a setup problem, not a wrong answer."""
+
+
 @dataclass
 class Reply:
     text: str
@@ -66,11 +70,11 @@ def _post(body):
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             return json.load(response)
     except urllib.error.HTTPError as error:
-        raise ModelError(f"Ollama refused the request: {error.read().decode(errors='replace')[:300]}") from None
+        raise ServerError(f"Ollama refused the request: {error.read().decode(errors='replace')[:300]}") from None
     except TimeoutError:
         raise ModelError(f"no reply within {TIMEOUT} seconds") from None
     except urllib.error.URLError as error:
-        raise ModelError(f"cannot reach Ollama; start it with scripts/start_ollama.ps1 ({error.reason})") from None
+        raise ServerError(f"cannot reach Ollama; start it with scripts/start_ollama.ps1 ({error.reason})") from None
 
 
 if __name__ == "__main__":

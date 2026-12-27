@@ -43,6 +43,11 @@ def test_table_text_keeps_rows_and_cells():
     assert table_text(words) == "Insurance | 301\nTravel | 99"
 
 
+def test_narrow_gap_between_headings_still_splits_cells():
+    words = [(10, 10, 40, 22, "Retail"), (45, 10, 90, 22, "Energy,"), (92.5, 10, 130, 22, "Utilities"), (136, 10, 170, 22, "Hi-Tech")]
+    assert table_text(words) == "Retail | Energy, Utilities | Hi-Tech"
+
+
 def test_ruled_table_is_extracted_as_one_region():
     page = pymupdf.open().new_page()
     for i, (name, a, b) in enumerate([("Particulars", "2025", "2024"), ("Insurance", "301", "210"), ("Fuel", "222", "199")]):
