@@ -64,7 +64,8 @@ def table(i, text, section="", page=1):
 def test_long_table_is_found_by_one_row():
     items = "\n".join(f"Item{chr(97 + n % 26)} | {n} | {n}" for n in range(60))
     long_table = table(9, f"Particulars\n2025 | 2024\n{items}\nInsurance | 301 | 210")
-    paragraph = region(0, "The directors reviewed the insurance policy and other matters at the meeting")
+    paragraph = region(0, "The directors met four times and reviewed the insurance policy, risk controls, audit plans, "
+                          "succession, training, supplier contracts, office safety and other matters raised by members")
     texts = [paragraph, long_table] + [region(n, f"unrelated paragraph {n}") for n in range(1, 9)]
     assert BM25(texts, rows=True).search("insurance")[0][1]["id"] == "9"
     assert BM25(texts, rows=False).search("insurance")[0][1]["id"] == "0"  # the problem rows solve
