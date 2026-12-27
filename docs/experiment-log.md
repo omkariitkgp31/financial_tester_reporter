@@ -17,8 +17,25 @@ Add a row for every change on the day it is made. Keep failed attempts.
 | 2026-12-28 | The pipeline gave the Energy margin (28.1%) for Hi-Tech (24.6%) | Narrow gaps between table headings were missed, so column names ran together | Split cells at smaller gaps | Wrong column; search 21/27 | Right column; search 21/27 | Yes |
 | 2026-12-28 | A value came back as `{"FY25": 222}` | The model adds its own structure inside the form | Asked for a plain value in the prompt, which did not help; then unwrapped single values in code | Unusable value | 222 | Yes |
 | 2026-12-28 | Seven trial questions outside the 30: five right, two wrong. It gave the FY25 figure for FY24, and an FY24 figure for FY23 when FY23 was not in the evidence | Model reading errors | Nothing, on purpose: these are the errors the comparison measures | - | - | - |
+| 2026-12-28 | Pipeline run 1: a correct formula using `^` was refused | The calculator only read `**` as a power | Accepted `^` before starting the agent, because both systems share the calculator | 16/30 | 17/30 (run 2) | Yes |
+| 2026-12-28 | Run 2 took 2.6 s per question against 6.8 s in run 1, with identical model replies | Ollama reused prompts cached from run 1 | Nothing; report run 1 timing, and restart the server before every timed run | - | - | - |
 
 Search scores count the 27 answerable development questions. A hit means every number the
 answer needs is in the top 3 regions; numbers of four or more digits may come from any page.
 The changes, including the synonym list, were chosen while looking at these questions, so
 expect a lower score on the locked set.
+
+## Pipeline baseline (development questions)
+
+Run 2, `results/pipeline-dev-2.jsonl`: 17 of 30 correct, 9 wrong, 4 missed. All 30 model replies were the
+same in both runs. Timing comes from run 1: median 6.8 s, 893 tokens in and 46.5 out per question.
+
+| Cause of the 13 failures | Count | Questions |
+|---|---|---|
+| Search: the evidence was not in the top 3 | 6 | lookup-02, lookup-06, chart-05, two-place-02, two-place-03, two-place-04 |
+| Calculation: did the sum itself, or used the wrong formula | 4 | calculation-01, calculation-03, calculation-04, two-place-01 |
+| Reading: wrong column | 1 | lookup-05 |
+| Units: right number, no unit | 1 | lookup-08 |
+| Wrong company: gave the Infosys figure for TCS | 1 | unanswerable-02 |
+
+The marking rules were pushed before run 1 and have not changed. `lookup-08` stays wrong under them.

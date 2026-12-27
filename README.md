@@ -9,9 +9,20 @@ result is a valid outcome and will be published too.
 
 ## Status
 
-Extraction and search work. Neither question-answering system has been built yet, so there are no
-accuracy results. On the 27 answerable development questions, search puts all the needed evidence in
-the top 3 for 21. It was tuned on those questions, so this is not a final score.
+The fixed pipeline works and its baseline is saved. The agent has not been built, so there is no
+comparison yet.
+
+| Development questions (n = 30) | Fixed pipeline | Agent |
+|---|---|---|
+| Correct | 17 (57%) | - |
+| Wrong answers given | 9 | - |
+| Missed ("can't tell" or an error) | 4 | - |
+| Correct "can't tell" | 2 of 3 | - |
+| All evidence in the top 3 | 21 of 27 | - |
+| Median seconds per question | 6.8 | - |
+| Median tokens per question (in / out) | 893 / 46.5 | - |
+
+Search was tuned on these questions, so these are not final scores. The locked test decides.
 
 | Phase | State |
 |---|---|
@@ -19,8 +30,8 @@ the top 3 for 21. It was tuned on those questions, so this is not a final score.
 | 2. Choose two annual reports | Done |
 | 3. Write the questions (30 development, 20 locked) | 30 development questions done, checked by an AI assistant but not by a person; locked set not written |
 | 4. Extraction and BM25 search | Done |
-| 5. Fixed pipeline (baseline) | In progress: pipeline works; scorer and baseline run to come |
-| 6. MCP tools, then the agent | Not started |
+| 5. Fixed pipeline (baseline) | Done: 17 of 30 on the development questions |
+| 6. MCP tools, then the agent | Next |
 | 7. Compare, then fix the biggest failure group | Not started |
 | 8. Locked test and final results | Not started |
 
