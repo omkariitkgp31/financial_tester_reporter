@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Control flow | LangGraph | Starting choice | Retries, limits and state are explicit |
 | Tool access | MCP server: `search_report`, `read_table`, `read_chart`, `calculate` | Starting choice | Tools can be tested alone and reused |
-| Search | BM25, later compared with BM25 + dense | Starting choice | Financial line items are often exact words |
+| Search | BM25 over table rows and paragraphs, later compared with BM25 + dense | Built | Evidence in the top 3 for 21 of 27 development questions, against 6 for plain BM25 |
 | Checker | Rules first | Starting choice | Checking that a number is on a page needs no LLM |
 | Model | `qwen3.5:4b` through Ollama 0.40.26, text only (`qwen3.5-text:4b`) | Tested | Fits fully on a 4 GB GTX 1650 with an 8,192-token context. Same weights without the image reader, so `read_chart` must read labels and colours from the PDF itself |
 | Development report | Infosys FY2024-25 | Confirmed | 368 of 369 PDF pages have selectable text |

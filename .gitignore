@@ -16,3 +16,6 @@ locked/
 
 # Local model files
 models/
+
+# Built from the PDFs; may contain report text
+build/

@@ -1,0 +1,461 @@
+[
+ {
+  "id": "dev-lookup-01",
+  "type": "lookup",
+  "top": [
+   "p73-0",
+   "p242-0",
+   "p321-0"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": false,
+  "any@1": true,
+  "any@3": true,
+  "any@5": true,
+  "any@10": true
+ },
+ {
+  "id": "dev-lookup-02",
+  "type": "lookup",
+  "top": [
+   "p246-3",
+   "p329-3",
+   "p135-10"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": false,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": false
+ },
+ {
+  "id": "dev-lookup-03",
+  "type": "lookup",
+  "top": [
+   "p72-4",
+   "p76-2",
+   "p76-0"
+  ],
+  "cited@1": false,
+  "cited@3": true,
+  "cited@5": true,
+  "cited@10": true,
+  "any@1": false,
+  "any@3": true,
+  "any@5": true,
+  "any@10": true
+ },
+ {
+  "id": "dev-lookup-04",
+  "type": "lookup",
+  "top": [
+   "p65-12",
+   "p37-1",
+   "p175-27"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": false,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": false
+ },
+ {
+  "id": "dev-lookup-05",
+  "type": "lookup",
+  "top": [
+   "p15-4",
+   "p292-1",
+   "p345-2"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": true,
+  "cited@10": true,
+  "any@1": false,
+  "any@3": false,
+  "any@5": true,
+  "any@10": true
+ },
+ {
+  "id": "dev-lookup-06",
+  "type": "lookup",
+  "top": [
+   "p318-0",
+   "p248-1",
+   "p330-0"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": false,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": false
+ },
+ {
+  "id": "dev-lookup-07",
+  "type": "lookup",
+  "top": [
+   "p240-1",
+   "p320-0",
+   "p238-8"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": true,
+  "cited@10": true,
+  "any@1": false,
+  "any@3": false,
+  "any@5": true,
+  "any@10": true
+ },
+ {
+  "id": "dev-lookup-08",
+  "type": "lookup",
+  "top": [
+   "p54-0",
+   "p310-6",
+   "p55-11"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": false,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": false
+ },
+ {
+  "id": "dev-lookup-09",
+  "type": "lookup",
+  "top": [
+   "p116-4",
+   "p108-6",
+   "p15-0"
+  ],
+  "cited@1": false,
+  "cited@3": true,
+  "cited@5": true,
+  "cited@10": true,
+  "any@1": false,
+  "any@3": true,
+  "any@5": true,
+  "any@10": true
+ },
+ {
+  "id": "dev-calculation-01",
+  "type": "calculation",
+  "top": [
+   "p15-4",
+   "p292-2",
+   "p225-2"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": true,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": true
+ },
+ {
+  "id": "dev-calculation-02",
+  "type": "calculation",
+  "top": [
+   "p15-4",
+   "p209-0",
+   "p292-1"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": true,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": true
+ },
+ {
+  "id": "dev-calculation-03",
+  "type": "calculation",
+  "top": [
+   "p242-0",
+   "p321-0",
+   "p124-1"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": false,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": false
+ },
+ {
+  "id": "dev-calculation-04",
+  "type": "calculation",
+  "top": [
+   "p86-11",
+   "p21-4",
+   "p73-9"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": false,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": false
+ },
+ {
+  "id": "dev-calculation-05",
+  "type": "calculation",
+  "top": [
+   "p35-1",
+   "p55-11",
+   "p238-0"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": true,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": true
+ },
+ {
+  "id": "dev-calculation-06",
+  "type": "calculation",
+  "top": [
+   "p72-0",
+   "p209-3",
+   "p291-2"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": false,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": false
+ },
+ {
+  "id": "dev-calculation-07",
+  "type": "calculation",
+  "top": [
+   "p73-6",
+   "p329-0",
+   "p73-0"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": true,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": true
+ },
+ {
+  "id": "dev-calculation-08",
+  "type": "calculation",
+  "top": [
+   "p73-9",
+   "p244-0",
+   "p75-3"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": true,
+  "cited@10": true,
+  "any@1": false,
+  "any@3": false,
+  "any@5": true,
+  "any@10": true
+ },
+ {
+  "id": "dev-calculation-09",
+  "type": "calculation",
+  "top": [
+   "p73-8",
+   "p316-6",
+   "p237-5"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": false,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": false
+ },
+ {
+  "id": "dev-chart-01",
+  "type": "chart",
+  "top": [
+   "p23-0",
+   "p33-2",
+   "p15-5"
+  ],
+  "cited@1": true,
+  "cited@3": true,
+  "cited@5": true,
+  "cited@10": true,
+  "any@1": true,
+  "any@3": true,
+  "any@5": true,
+  "any@10": true
+ },
+ {
+  "id": "dev-chart-02",
+  "type": "chart",
+  "top": [
+   "p23-0",
+   "p231-1",
+   "p310-1"
+  ],
+  "cited@1": true,
+  "cited@3": true,
+  "cited@5": true,
+  "cited@10": true,
+  "any@1": true,
+  "any@3": true,
+  "any@5": true,
+  "any@10": true
+ },
+ {
+  "id": "dev-chart-03",
+  "type": "chart",
+  "top": [
+   "p322-0",
+   "p75-1",
+   "p32-0"
+  ],
+  "cited@1": false,
+  "cited@3": true,
+  "cited@5": true,
+  "cited@10": true,
+  "any@1": true,
+  "any@3": true,
+  "any@5": true,
+  "any@10": true
+ },
+ {
+  "id": "dev-chart-04",
+  "type": "chart",
+  "top": [
+   "p73-6",
+   "p10-3",
+   "p28-12"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": false,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": false
+ },
+ {
+  "id": "dev-chart-05",
+  "type": "chart",
+  "top": [
+   "p110-5",
+   "p110-0",
+   "p110-1"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": false,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": false
+ },
+ {
+  "id": "dev-two-place-01",
+  "type": "two-place",
+  "top": [
+   "p73-8",
+   "p147-10",
+   "p242-2"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": false,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": false
+ },
+ {
+  "id": "dev-two-place-02",
+  "type": "two-place",
+  "top": [
+   "p175-27",
+   "p65-12",
+   "p37-3"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": false,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": false
+ },
+ {
+  "id": "dev-two-place-03",
+  "type": "two-place",
+  "top": [
+   "p15-5",
+   "p35-2",
+   "p309-8"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": false,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": false
+ },
+ {
+  "id": "dev-two-place-04",
+  "type": "two-place",
+  "top": [
+   "p73-9",
+   "p73-8",
+   "p21-4"
+  ],
+  "cited@1": false,
+  "cited@3": false,
+  "cited@5": false,
+  "cited@10": false,
+  "any@1": false,
+  "any@3": false,
+  "any@5": false,
+  "any@10": false
+ }
+]

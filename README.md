@@ -9,15 +9,17 @@ result is a valid outcome and will be published too.
 
 ## Status
 
-Reports chosen and development questions drafted. Neither system has been built yet, so there are no results.
+Extraction and search work. Neither question-answering system has been built yet, so there are no
+accuracy results. On the 27 answerable development questions, search puts all the needed evidence in
+the top 3 for 21. It was tuned on those questions, so this is not a final score.
 
 | Phase | State |
 |---|---|
 | 1. Repository setup | Done |
 | 2. Choose two annual reports | Done |
 | 3. Write the questions (30 development, 20 locked) | 30 development questions done, checked by an AI assistant but not by a person; locked set not written |
-| 4. Extraction and BM25 search | Not started |
-| 5. Fixed pipeline (baseline) | Not started |
+| 4. Extraction and BM25 search | Done |
+| 5. Fixed pipeline (baseline) | Next |
 | 6. MCP tools, then the agent | Not started |
 | 7. Compare, then fix the biggest failure group | Not started |
 | 8. Locked test and final results | Not started |
@@ -31,6 +33,15 @@ in `D:\ollama\app`. Put the two report PDFs in the project folder.
 2. First time only, with `OLLAMA_MODELS` set to `D:\ollama\models`: `ollama pull qwen3.5:4b`,
    then `python scripts/make_text_model.py`
 3. Check the model: `python scripts/check_model.py`
+
+## Run the search
+
+```
+uv sync
+uv run python -m finagent.extract infosys-ar-25.pdf build/infosys.jsonl
+uv run python -m finagent.eval_search data/dev/questions.jsonl build/infosys.jsonl
+uv run pytest
+```
 
 ## Rules for a fair test
 
