@@ -9,8 +9,11 @@
 | Search | BM25, later compared with BM25 + dense | Starting choice | Financial line items are often exact words |
 | Checker | Rules first | Starting choice | Checking that a number is on a page needs no LLM |
 | Model | `qwen3.5:4b` through Ollama | Proposed | Small and open; must be tested on a 4 GB GPU |
-| Development report | Infosys FY2024-25 | Proposed | Text must be checked as selectable |
-| Locked report | Hindustan Unilever FY2024-25 | Proposed | Different industry; same text check needed |
+| Development report | Infosys FY2024-25 | Confirmed | 368 of 369 PDF pages have selectable text |
+| Locked report | Hindustan Unilever FY2024-25 | Confirmed | Different industry; 463 of 468 PDF pages have selectable text. Only text counts were read |
+| Page numbers | PDF page, not printed page | Chosen | Some PDF pages hold two printed pages |
+| Default figures | Consolidated unless the question says standalone | Chosen | The report gives both; both systems will be told this rule |
+| Development question mix | 9 lookup, 9 calculation, 5 chart, 4 two-place, 3 unanswerable | Chosen | Leaves 6, 6, 3, 2 and 3 for the locked set |
 | Limits | 2 retries, 8 tool calls per question | Proposed | Prevents endless loops |
 | Systems compared | Pipeline; pipeline + checker; agent + checker | Proposed | Separates the checker's effect from the agent's |
 | Locked test | Freeze the code, then 3 runs in one session | Proposed | Shows variation without tuning between runs |

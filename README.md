@@ -9,13 +9,13 @@ result is a valid outcome and will be published too.
 
 ## Status
 
-Project setup. Nothing has been built or measured yet, so there are no results.
+Reports chosen and development questions drafted. Neither system has been built yet, so there are no results.
 
 | Phase | State |
 |---|---|
 | 1. Repository setup | Done |
-| 2. Choose two annual reports | Next |
-| 3. Write the questions (30 development, 20 locked) | Not started |
+| 2. Choose two annual reports | Done |
+| 3. Write the questions (30 development, 20 locked) | 30 development questions drafted, awaiting human review |
 | 4. Extraction and BM25 search | Not started |
 | 5. Fixed pipeline (baseline) | Not started |
 | 6. MCP tools, then the agent | Not started |
