@@ -1,6 +1,6 @@
 """Safe arithmetic for formulas written by the model.
 
-Only numbers, brackets and + - * / ** are allowed. Nothing is ever executed as code.
+Only numbers, brackets and + - * / ** (or ^) are allowed. Nothing is ever executed as code.
 Usage: python -m finagent.calculator "(1,223 - 1,007) / 1,007 * 100"
 """
 import ast
@@ -26,6 +26,7 @@ def calculate(expression):
     if len(expression) > MAX_LENGTH:
         raise CalculatorError("expression is too long")
     text = expression.strip().replace("×", "*").replace("÷", "/").replace("−", "-")
+    text = text.replace("^", "**")  # the model writes powers both ways
     # Drop thousands commas, Indian (1,62,990) or Western (162,990), but not a stray "1,2".
     text = re.sub(r"(?<![\d.])\d{1,3}(?:,\d{2,3})*,\d{3}(?!\d|,\d)", lambda m: m[0].replace(",", ""), text)
     try:

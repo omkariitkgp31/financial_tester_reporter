@@ -17,6 +17,7 @@ QUESTIONS = Path(__file__).parent.parent / "data/dev/questions.jsonl"
     ("162,990 - 2,990", 160000),
     ("(1,223 - 1,007) / 1,007 * 100", 21.4499),
     ("(162990 / 100472) ** (1 / 4)", 1.12857),
+    ("(162990 / 100472)^(1/4)", 1.12857),
     ("6 × 4 ÷ 3 − 1", 7),
 ])
 def test_arithmetic(expression, expected):
