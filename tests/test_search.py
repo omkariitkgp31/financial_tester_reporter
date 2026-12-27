@@ -62,9 +62,12 @@ def table(i, text, section="", page=1):
 
 
 def test_long_table_is_found_by_one_row():
-    rows = "\n".join(f"Item{chr(97 + n % 26)} | {n} | {n}" for n in range(60)) + "\nInsurance | 301 | 210"
-    texts = [region(n, f"insurance policy for directors {n}") for n in range(4)]
-    assert "9" in [r["id"] for _, r in BM25(texts + [table(9, rows)]).search("insurance cost")]
+    items = "\n".join(f"Item{chr(97 + n % 26)} | {n} | {n}" for n in range(60))
+    long_table = table(9, f"Particulars\n2025 | 2024\n{items}\nInsurance | 301 | 210")
+    paragraph = region(0, "The directors reviewed the insurance policy and other matters at the meeting")
+    texts = [paragraph, long_table] + [region(n, f"unrelated paragraph {n}") for n in range(1, 9)]
+    assert BM25(texts, rows=True).search("insurance")[0][1]["id"] == "9"
+    assert BM25(texts, rows=False).search("insurance")[0][1]["id"] == "0"  # the problem rows solve
 
 
 def test_standalone_section_is_skipped_unless_asked_for():
