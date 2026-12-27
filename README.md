@@ -22,6 +22,16 @@ Reports chosen and development questions drafted. Neither system has been built 
 | 7. Compare, then fix the biggest failure group | Not started |
 | 8. Locked test and final results | Not started |
 
+## Local setup
+
+Tested on Windows 11 with a 4 GB GTX 1650. Needs Python 3.12+, uv, and Ollama 0.40.26
+in `D:\ollama\app`. Put the two report PDFs in the project folder.
+
+1. Start the server: `powershell -ExecutionPolicy Bypass -File scripts/start_ollama.ps1`
+2. First time only, with `OLLAMA_MODELS` set to `D:\ollama\models`: `ollama pull qwen3.5:4b`,
+   then `python scripts/make_text_model.py`
+3. Check the model: `python scripts/check_model.py`
+
 ## Rules for a fair test
 
 - The baseline's outputs are saved before work on the agent starts.

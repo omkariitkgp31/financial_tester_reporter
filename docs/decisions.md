@@ -8,7 +8,7 @@
 | Tool access | MCP server: `search_report`, `read_table`, `read_chart`, `calculate` | Starting choice | Tools can be tested alone and reused |
 | Search | BM25, later compared with BM25 + dense | Starting choice | Financial line items are often exact words |
 | Checker | Rules first | Starting choice | Checking that a number is on a page needs no LLM |
-| Model | `qwen3.5:4b` through Ollama | Proposed | Small and open; must be tested on a 4 GB GPU |
+| Model | `qwen3.5:4b` through Ollama 0.40.26, text only (`qwen3.5-text:4b`) | Tested | Fits fully on a 4 GB GTX 1650 with an 8,192-token context. Same weights without the image reader, so `read_chart` must read labels and colours from the PDF itself |
 | Development report | Infosys FY2024-25 | Confirmed | 368 of 369 PDF pages have selectable text |
 | Locked report | Hindustan Unilever FY2024-25 | Confirmed | Different industry; 463 of 468 PDF pages have selectable text. Only text counts were read |
 | Page numbers | PDF page, not printed page | Chosen | Some PDF pages hold two printed pages |
