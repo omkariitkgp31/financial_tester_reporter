@@ -13,6 +13,7 @@ Add a row for every change on the day it is made. Keep failed attempts.
 | 2026-12-28 | Some top 3 lists held only paragraphs | Paragraphs match everyday wording better | Reserved one place for a table or chart | 15/27 | 15/27 | No, removed |
 | 2026-12-28 | Standalone notes came up for group questions | The two sets of notes are nearly identical | Skip standalone sections unless the question says standalone | 15/27 | 18/27 | Yes |
 | 2026-12-28 | "Spend" did not match "expenses" | Users and reports use different words | Short list of finance synonyms at half weight | 18/27 | 21/27 | Yes |
+| 2026-12-28 | The model filled in the right number or formula but always set `status` to `cannot_tell` | The prompt only ever mentioned `cannot_tell`; the model does not see the form's other choice | Explained every box in the prompt and replaced `status` with a true/false `found` box | 1 of 3 made-up questions handled correctly | 6 of 6 made-up questions (smoke test, not a project result) | Yes, for the pipeline prompt |
 
 Search scores count the 27 answerable development questions. A hit means every number the
 answer needs is in the top 3 regions; numbers of four or more digits may come from any page.
