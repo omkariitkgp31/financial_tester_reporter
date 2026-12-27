@@ -17,4 +17,4 @@
 | Development question mix | 9 lookup, 9 calculation, 5 chart, 4 two-place, 3 unanswerable | Chosen | Leaves 6, 6, 3, 2 and 3 for the locked set |
 | Limits | 2 retries, 8 tool calls per question | Proposed | Prevents endless loops |
 | Systems compared | Pipeline; pipeline + checker; agent + checker | Proposed | Separates the checker's effect from the agent's |
-| Locked test | Freeze the code, then 3 runs in one session | Proposed | Shows variation without tuning between runs |
+| Locked test | Freeze the code, then 3 runs in one session | Proposed | Shows variation without tuning between runs. Three pipeline development runs gave identical replies, so expect little or no variation from the pipeline |

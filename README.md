@@ -19,7 +19,7 @@ comparison yet.
 | Missed ("can't tell" or an error) | 4 | - |
 | Correct "can't tell" | 2 of 3 | - |
 | All evidence in the top 3 | 21 of 27 | - |
-| Median seconds per question | 6.8 | - |
+| Median seconds per question | 6.5 | - |
 | Median tokens per question (in / out) | 893 / 46.5 | - |
 
 Search was tuned on these questions, so these are not final scores. The locked test decides.

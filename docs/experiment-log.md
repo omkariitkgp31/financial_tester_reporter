@@ -27,8 +27,10 @@ expect a lower score on the locked set.
 
 ## Pipeline baseline (development questions)
 
-Run 2, `results/pipeline-dev-2.jsonl`: 17 of 30 correct, 9 wrong, 4 missed. All 30 model replies were the
-same in both runs. Timing comes from run 1: median 6.8 s, 893 tokens in and 46.5 out per question.
+Official run: run 3, `results/pipeline-dev-3.jsonl`, on a freshly started server with other apps closed.
+17 of 30 correct, 9 wrong, 4 missed. Median 6.5 s, 893 tokens in and 46.5 out per question. All 30 model
+replies were the same in all three runs. Run 1 scored 16 because of the calculator gap; run 2 scored 17,
+but its timing is not usable because of cached prompts.
 
 | Cause of the 13 failures | Count | Questions |
 |---|---|---|

@@ -1,0 +1,461 @@
+{
+ "questions": 30,
+ "correct": 17,
+ "wrong": 9,
+ "missed": 4,
+ "correct_cannot_tell": 2,
+ "unanswerable": 3,
+ "errors": 0,
+ "expected_page_cited_when_right": 9,
+ "right_answers": 15,
+ "median_seconds": 6.48,
+ "total_seconds": 216.8,
+ "median_prompt_tokens": 893.0,
+ "median_reply_tokens": 46.5,
+ "by_type": {
+  "lookup": {
+   "correct": 5,
+   "missed": 2,
+   "wrong": 2
+  },
+  "calculation": {
+   "wrong": 3,
+   "correct": 6
+  },
+  "chart": {
+   "correct": 4,
+   "wrong": 1
+  },
+  "two-place": {
+   "wrong": 2,
+   "missed": 2
+  },
+  "unanswerable": {
+   "correct": 2,
+   "wrong": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "dev-lookup-01",
+   "type": "lookup",
+   "mark": "correct",
+   "expected": 162990,
+   "expected_unit": "crore",
+   "value": "1,62,990",
+   "unit": "crore",
+   "error": null,
+   "pages": [
+    73
+   ],
+   "expected_page_cited": false
+  },
+  {
+   "id": "dev-lookup-02",
+   "type": "lookup",
+   "mark": "missed",
+   "expected": 14.1,
+   "expected_unit": "%",
+   "value": null,
+   "unit": "",
+   "error": null,
+   "pages": [],
+   "expected_page_cited": false
+  },
+  {
+   "id": "dev-lookup-03",
+   "type": "lookup",
+   "mark": "correct",
+   "expected": 69,
+   "expected_unit": "days",
+   "value": "69",
+   "unit": "days",
+   "error": null,
+   "pages": [
+    76
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "dev-lookup-04",
+   "type": "lookup",
+   "mark": "correct",
+   "expected": 85950,
+   "expected_unit": "crore",
+   "value": "85950",
+   "unit": "crore",
+   "error": null,
+   "pages": [
+    37,
+    65,
+    331
+   ],
+   "expected_page_cited": false
+  },
+  {
+   "id": "dev-lookup-05",
+   "type": "lookup",
+   "mark": "wrong",
+   "expected": 22.5,
+   "expected_unit": "%",
+   "value": "24.6",
+   "unit": "%",
+   "error": null,
+   "pages": [
+    75
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "dev-lookup-06",
+   "type": "lookup",
+   "mark": "missed",
+   "expected": 148903,
+   "expected_unit": "crore",
+   "value": null,
+   "unit": "",
+   "error": null,
+   "pages": [],
+   "expected_page_cited": false
+  },
+  {
+   "id": "dev-lookup-07",
+   "type": "lookup",
+   "mark": "correct",
+   "expected": 25568,
+   "expected_unit": "crore",
+   "value": "25,568",
+   "unit": "crore",
+   "error": null,
+   "pages": [
+    30
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "dev-lookup-08",
+   "type": "lookup",
+   "mark": "wrong",
+   "expected": 301,
+   "expected_unit": "crore",
+   "value": 301.0,
+   "unit": "",
+   "error": null,
+   "pages": [
+    324
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "dev-lookup-09",
+   "type": "lookup",
+   "mark": "correct",
+   "expected": 802162,
+   "expected_unit": "crore",
+   "value": "8,02,162",
+   "unit": "₹ crore",
+   "error": null,
+   "pages": [
+    23,
+    76
+   ],
+   "expected_page_cited": false
+  },
+  {
+   "id": "dev-calculation-01",
+   "type": "calculation",
+   "mark": "wrong",
+   "expected": 0.4,
+   "expected_unit": "percentage points",
+   "value": "1.4",
+   "unit": "%",
+   "error": null,
+   "pages": [
+    15,
+    76
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "dev-calculation-02",
+   "type": "calculation",
+   "mark": "correct",
+   "expected": 7.7,
+   "expected_unit": "percentage points",
+   "value": 7.699999999999996,
+   "unit": "%",
+   "error": null,
+   "pages": [
+    75
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "dev-calculation-03",
+   "type": "calculation",
+   "mark": "wrong",
+   "expected": 27.7,
+   "expected_unit": "%",
+   "value": "28.0",
+   "unit": "%",
+   "error": null,
+   "pages": [
+    321,
+    75
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "dev-calculation-04",
+   "type": "calculation",
+   "mark": "wrong",
+   "expected": 21.4,
+   "expected_unit": "%",
+   "value": 216.0,
+   "unit": "crore",
+   "error": null,
+   "pages": [
+    324
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "dev-calculation-05",
+   "type": "calculation",
+   "mark": "correct",
+   "expected": 28.9,
+   "expected_unit": "%",
+   "value": 28.871516698574773,
+   "unit": "%",
+   "error": null,
+   "pages": [
+    317
+   ],
+   "expected_page_cited": false
+  },
+  {
+   "id": "dev-calculation-06",
+   "type": "calculation",
+   "mark": "correct",
+   "expected": 4172,
+   "expected_unit": "crore",
+   "value": 4172.0,
+   "unit": "crore",
+   "error": null,
+   "pages": [
+    72,
+    31
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "dev-calculation-07",
+   "type": "calculation",
+   "mark": "correct",
+   "expected": 12.9,
+   "expected_unit": "%",
+   "value": 12.85712383634452,
+   "unit": "%",
+   "error": null,
+   "pages": [
+    73,
+    292,
+    15
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "dev-calculation-08",
+   "type": "calculation",
+   "mark": "correct",
+   "expected": 2074,
+   "expected_unit": "crore",
+   "value": 2074.0,
+   "unit": "crore",
+   "error": null,
+   "pages": [
+    324
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "dev-calculation-09",
+   "type": "calculation",
+   "mark": "correct",
+   "expected": 69.5,
+   "expected_unit": "%",
+   "value": 69.54230320878581,
+   "unit": "%",
+   "error": null,
+   "pages": [
+    346
+   ],
+   "expected_page_cited": false
+  },
+  {
+   "id": "dev-chart-01",
+   "type": "chart",
+   "mark": "correct",
+   "expected": 20443,
+   "expected_unit": "crore",
+   "value": "20443",
+   "unit": "crore",
+   "error": null,
+   "pages": [
+    15,
+    23
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "dev-chart-02",
+   "type": "chart",
+   "mark": "correct",
+   "expected": "FY24",
+   "expected_unit": null,
+   "value": "FY24",
+   "unit": "",
+   "error": null,
+   "pages": [
+    23
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "dev-chart-03",
+   "type": "chart",
+   "mark": "correct",
+   "expected": 48595,
+   "expected_unit": "crore",
+   "value": "48595",
+   "unit": "crore",
+   "error": null,
+   "pages": [
+    322
+   ],
+   "expected_page_cited": false
+  },
+  {
+   "id": "dev-chart-04",
+   "type": "chart",
+   "mark": "correct",
+   "expected": "India",
+   "expected_unit": null,
+   "value": "India",
+   "unit": "",
+   "error": null,
+   "pages": [
+    75
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "dev-chart-05",
+   "type": "chart",
+   "mark": "wrong",
+   "expected": 2048,
+   "expected_unit": "shares",
+   "value": "32",
+   "unit": "",
+   "error": null,
+   "pages": [
+    110
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "dev-two-place-01",
+   "type": "two-place",
+   "mark": "wrong",
+   "expected": 52.7,
+   "expected_unit": "%",
+   "value": "58.8",
+   "unit": "%",
+   "error": null,
+   "pages": [
+    73,
+    276
+   ],
+   "expected_page_cited": false
+  },
+  {
+   "id": "dev-two-place-02",
+   "type": "two-place",
+   "mark": "wrong",
+   "expected": 26.6,
+   "expected_unit": "lakh",
+   "value": "2066",
+   "unit": "lakh rupees",
+   "error": null,
+   "pages": [
+    175,
+    37,
+    22
+   ],
+   "expected_page_cited": false
+  },
+  {
+   "id": "dev-two-place-03",
+   "type": "two-place",
+   "mark": "missed",
+   "expected": 23.2,
+   "expected_unit": "%",
+   "value": null,
+   "unit": "",
+   "error": null,
+   "pages": [],
+   "expected_page_cited": false
+  },
+  {
+   "id": "dev-two-place-04",
+   "type": "two-place",
+   "mark": "missed",
+   "expected": 0.75,
+   "expected_unit": "%",
+   "value": null,
+   "unit": "",
+   "error": null,
+   "pages": [],
+   "expected_page_cited": false
+  },
+  {
+   "id": "dev-unanswerable-01",
+   "type": "unanswerable",
+   "mark": "correct",
+   "expected": null,
+   "expected_unit": null,
+   "value": null,
+   "unit": "",
+   "error": null,
+   "pages": [],
+   "expected_page_cited": false
+  },
+  {
+   "id": "dev-unanswerable-02",
+   "type": "unanswerable",
+   "mark": "wrong",
+   "expected": null,
+   "expected_unit": null,
+   "value": "21.1",
+   "unit": "%",
+   "error": null,
+   "pages": [
+    15,
+    76
+   ],
+   "expected_page_cited": false
+  },
+  {
+   "id": "dev-unanswerable-03",
+   "type": "unanswerable",
+   "mark": "correct",
+   "expected": null,
+   "expected_unit": null,
+   "value": null,
+   "unit": "",
+   "error": null,
+   "pages": [],
+   "expected_page_cited": false
+  }
+ ]
+}
