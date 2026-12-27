@@ -15,7 +15,7 @@ Reports chosen and development questions drafted. Neither system has been built 
 |---|---|
 | 1. Repository setup | Done |
 | 2. Choose two annual reports | Done |
-| 3. Write the questions (30 development, 20 locked) | 30 development questions drafted, awaiting human review |
+| 3. Write the questions (30 development, 20 locked) | 30 development questions done, checked by an AI assistant but not by a person; locked set not written |
 | 4. Extraction and BM25 search | Not started |
 | 5. Fixed pipeline (baseline) | Not started |
 | 6. MCP tools, then the agent | Not started |
