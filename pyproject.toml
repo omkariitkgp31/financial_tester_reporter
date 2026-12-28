@@ -3,7 +3,10 @@ name = "finagent"
 version = "0.1.0"
 description = "Fixed pipeline versus tool-using agent on questions about annual reports"
 requires-python = ">=3.12"
-dependencies = ["pymupdf>=1.24"]
+dependencies = [
+    "mcp>=2.4.1",
+    "pymupdf>=1.24",
+]
 
 [dependency-groups]
 dev = ["pytest>=8"]

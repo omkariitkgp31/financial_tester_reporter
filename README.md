@@ -31,7 +31,7 @@ Search was tuned on these questions, so these are not final scores. The locked t
 | 3. Write the questions (30 development, 20 locked) | 30 development questions done, checked by an AI assistant but not by a person; locked set not written |
 | 4. Extraction and BM25 search | Done |
 | 5. Fixed pipeline (baseline) | Done: 17 of 30 on the development questions |
-| 6. MCP tools, then the agent | Next |
+| 6. MCP tools, then the agent | Four tools and their MCP server done; agent next |
 | 7. Compare, then fix the biggest failure group | Not started |
 | 8. Locked test and final results | Not started |
 
@@ -59,6 +59,25 @@ With the model server running, ask the pipeline a question:
 ```
 uv run python -m finagent.pipeline --ask "What was revenue in FY25?" build/infosys.jsonl
 ```
+
+## The tools
+
+`finagent/server.py` offers four tools over MCP, so the agent, or any MCP client, can call them:
+
+| Tool | What it does |
+|---|---|
+| `search_report` | The same search as the pipeline: the 3 best places, with page numbers and matching rows |
+| `read_table` | Every row of one table, including tables printed sideways |
+| `read_chart` | Chart values matched to their year or legend colour, using the PDF's own shapes. It says so when a match is not certain |
+| `calculate` | The same safe calculator as the pipeline |
+
+```
+uv run python -m finagent.server build/infosys.jsonl infosys-ar-25.pdf
+uv run python scripts/check_tools.py build/infosys.jsonl infosys-ar-25.pdf
+```
+
+The first command waits for an MCP client. The second starts the server itself and checks that the
+model can use it (the model server must be running).
 
 ## Rules for a fair test
 

@@ -5,7 +5,7 @@
 | Decision | Choice | Status | Reason |
 |---|---|---|---|
 | Control flow | LangGraph | Starting choice | Retries, limits and state are explicit |
-| Tool access | MCP server: `search_report`, `read_table`, `read_chart`, `calculate` | Starting choice | Tools can be tested alone and reused |
+| Tool access | MCP server: `search_report`, `read_table`, `read_chart`, `calculate` | Built | Tools can be tested alone and reused |
 | Search | BM25 over table rows and paragraphs, later compared with BM25 + dense | Built | Evidence in the top 3 for 21 of 27 development questions, against 6 for plain BM25 |
 | Model replies | A JSON form with a true/false `found` box, every box explained in the prompt | Starting choice | A `status` box made the model say "cannot tell" to questions it had answered correctly |
 | Checker | Rules first | Starting choice | Checking that a number is on a page needs no LLM |
@@ -15,6 +15,9 @@
 | Page numbers | PDF page, not printed page | Chosen | Some PDF pages hold two printed pages |
 | Default figures | Consolidated unless the question says standalone | Chosen | The report gives both; both systems will be told this rule |
 | Development question mix | 9 lookup, 9 calculation, 5 chart, 4 two-place, 3 unanswerable | Chosen | Leaves 6, 6, 3, 2 and 3 for the locked set |
+| Search tool results | Top 3, as in the pipeline, but tables show only matching rows | Chosen | Keeps the search equal in both systems, and leaves room for several steps in 8,192 tokens |
+| Chart values | Match by position and colour; report "could not match" when unsure | Chosen | The model cannot see images, and a wrong match would look like a fact |
+| Agent's extra evidence | `read_table` and `read_chart` read the PDF again; the pipeline only gets the extracted text | Chosen | Part of what an agent with tools gains. The comparison must say that this, not only the agent's choices, may explain a difference |
 | Limits | 2 retries, 8 tool calls per question | Proposed | Prevents endless loops |
 | Systems compared | Pipeline; pipeline + checker; agent + checker | Proposed | Separates the checker's effect from the agent's |
 | Locked test | Freeze the code, then 3 runs in one session | Proposed | Shows variation without tuning between runs. Three pipeline development runs gave identical replies, so expect little or no variation from the pipeline |

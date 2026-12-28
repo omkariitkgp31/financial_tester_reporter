@@ -19,6 +19,11 @@ Add a row for every change on the day it is made. Keep failed attempts.
 | 2026-12-28 | Seven trial questions outside the 30: five right, two wrong. It gave the FY25 figure for FY24, and an FY24 figure for FY23 when FY23 was not in the evidence | Model reading errors | Nothing, on purpose: these are the errors the comparison measures | - | - | - |
 | 2026-12-28 | Pipeline run 1: a correct formula using `^` was refused | The calculator only read `**` as a power | Accepted `^` before starting the agent, because both systems share the calculator | 16/30 | 17/30 (run 2) | Yes |
 | 2026-12-28 | Run 2 took 2.6 s per question against 6.8 s in run 1, with identical model replies | Ollama reused prompts cached from run 1 | Nothing; report run 1 timing, and restart the server before every timed run | - | - | - |
+| 2026-12-29 | 66 of the 86 regions called "chart" were tables on sideways pages, stored as jumbled text | Their lines run down the page, so the table rule missed them | `read_table` turns them upright. The extracted regions were not changed, so search and the pipeline baseline stay as they were | Jumbled text | Rows and columns | Yes |
+| 2026-12-29 | Search found the paragraph introducing a table (`dev-lookup-02`) but not its numbers | The numbers are in another region of the same page | Paragraph results name the tables and charts on their page. Prompted by a development question | - | - | Yes |
+| 2026-12-29 | The first chart reader left one slice out of each pie | Thin slices and white borders | Look slightly further along and beside the leader line; list anything not matched | 6 of 8 values | 8 of 8 values on PDF page 75, all correct | Yes |
+| 2026-12-29 | Search previews could put a row under the wrong heading | Skipped rows were not marked | Show each row's own heading, and "..." where rows are skipped | - | - | Yes |
+| 2026-12-29 | First check of the model with the MCP tools | - | Nothing | - | 6 of 6 trial questions outside the 30 (smoke test, not a project result). Two name the region to read, and two are ones the pipeline got wrong earlier | - |
 
 Search scores count the 27 answerable development questions. A hit means every number the
 answer needs is in the top 3 regions; numbers of four or more digits may come from any page.
