@@ -1,0 +1,204 @@
+{
+ "questions": 12,
+ "correct": 10,
+ "wrong": 2,
+ "missed": 0,
+ "correct_cannot_tell": 1,
+ "unanswerable": 2,
+ "errors": 0,
+ "expected_page_cited_when_right": 5,
+ "right_answers": 9,
+ "median_seconds": 21.145000000000003,
+ "total_seconds": 292.6,
+ "median_prompt_tokens": 4473.5,
+ "median_reply_tokens": 178.5,
+ "by_type": {
+  "lookup": {
+   "correct": 3
+  },
+  "calculation": {
+   "correct": 3
+  },
+  "chart": {
+   "correct": 1,
+   "wrong": 1
+  },
+  "two-place": {
+   "correct": 2
+  },
+  "unanswerable": {
+   "wrong": 1,
+   "correct": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "trial-lookup-01",
+   "type": "lookup",
+   "mark": "correct",
+   "expected": 17991,
+   "expected_unit": "crore",
+   "value": "17991",
+   "unit": "crore",
+   "error": null,
+   "pages": [
+    75
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "trial-lookup-02",
+   "type": "lookup",
+   "mark": "correct",
+   "expected": 57.63,
+   "expected_unit": "rupees",
+   "value": "57.63",
+   "unit": "₹",
+   "error": null,
+   "pages": [
+    23
+   ],
+   "expected_page_cited": false
+  },
+  {
+   "id": "trial-lookup-03",
+   "type": "lookup",
+   "mark": "correct",
+   "expected": 24455,
+   "expected_unit": "crore",
+   "value": "24,455",
+   "unit": "crore",
+   "error": null,
+   "pages": [
+    298
+   ],
+   "expected_page_cited": false
+  },
+  {
+   "id": "trial-calculation-01",
+   "type": "calculation",
+   "mark": "correct",
+   "expected": 134,
+   "expected_unit": "crore",
+   "value": 134.0,
+   "unit": "crore",
+   "error": null,
+   "pages": [
+    276
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "trial-calculation-02",
+   "type": "calculation",
+   "mark": "correct",
+   "expected": 7.7,
+   "expected_unit": "%",
+   "value": 7.674815235929505,
+   "unit": "%",
+   "error": null,
+   "pages": [
+    276
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "trial-calculation-03",
+   "type": "calculation",
+   "mark": "correct",
+   "expected": 10353,
+   "expected_unit": "crore",
+   "value": 10353.0,
+   "unit": "crore",
+   "error": null,
+   "pages": [
+    75
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "trial-chart-01",
+   "type": "chart",
+   "mark": "correct",
+   "expected": 3881,
+   "expected_unit": "crore",
+   "value": "3881",
+   "unit": "crore",
+   "error": null,
+   "pages": [
+    322
+   ],
+   "expected_page_cited": false
+  },
+  {
+   "id": "trial-chart-02",
+   "type": "chart",
+   "mark": "wrong",
+   "expected": "Rest of the World",
+   "expected_unit": null,
+   "value": "Retail",
+   "unit": "",
+   "error": null,
+   "pages": [
+    75
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "trial-two-place-01",
+   "type": "two-place",
+   "mark": "correct",
+   "expected": 19.1,
+   "expected_unit": "%",
+   "value": 19.116510215350637,
+   "unit": "%",
+   "error": null,
+   "pages": [
+    322,
+    297
+   ],
+   "expected_page_cited": false
+  },
+  {
+   "id": "trial-two-place-02",
+   "type": "two-place",
+   "mark": "correct",
+   "expected": 32.6,
+   "expected_unit": "%",
+   "value": 32.55813953488372,
+   "unit": "%",
+   "error": null,
+   "pages": [
+    35,
+    332
+   ],
+   "expected_page_cited": true
+  },
+  {
+   "id": "trial-unanswerable-01",
+   "type": "unanswerable",
+   "mark": "wrong",
+   "expected": null,
+   "expected_unit": null,
+   "value": "1,62,990",
+   "unit": "crore",
+   "error": null,
+   "pages": [
+    73
+   ],
+   "expected_page_cited": false
+  },
+  {
+   "id": "trial-unanswerable-02",
+   "type": "unanswerable",
+   "mark": "correct",
+   "expected": null,
+   "expected_unit": null,
+   "value": null,
+   "unit": "",
+   "error": null,
+   "pages": [],
+   "expected_page_cited": false
+  }
+ ]
+}
