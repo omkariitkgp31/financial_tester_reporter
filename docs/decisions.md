@@ -8,7 +8,9 @@
 | Tool access | MCP server: `search_report`, `read_table`, `read_chart`, `calculate` | Built | Tools can be tested alone and reused |
 | Search | BM25 over table rows and paragraphs, later compared with BM25 + dense | Built | Evidence in the top 3 for 21 of 27 development questions, against 6 for plain BM25 |
 | Model replies | A JSON form with a true/false `found` box, every box explained in the prompt | Starting choice | A `status` box made the model say "cannot tell" to questions it had answered correctly |
-| Checker | Rules first | Starting choice | Checking that a number is on a page needs no LLM |
+| Checker | Rules only: each number is printed on a cited page, or calculated from numbers that are | Built | Needs no LLM. It cannot spot a real number that answers a different question |
+| Numbers a formula may use without a page | 1, 10, 100 and larger unit changes; exponents; dividing by a whole number up to 12; numbers given in the question | Chosen | Percentages, growth rates and averages need them |
+| Units | The checker does not judge them | Chosen | A rule could be written for `dev-lookup-08`, but that would be tuning to one question |
 | Model | `qwen3.5:4b` through Ollama 0.40.26, text only (`qwen3.5-text:4b`) | Tested | Fits fully on a 4 GB GTX 1650 with an 8,192-token context. Same weights without the image reader, so `read_chart` must read labels and colours from the PDF itself |
 | Development report | Infosys FY2024-25 | Confirmed | 368 of 369 PDF pages have selectable text |
 | Locked report | Hindustan Unilever FY2024-25 | Confirmed | Different industry; 463 of 468 PDF pages have selectable text. Only text counts were read |

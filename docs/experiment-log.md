@@ -24,6 +24,7 @@ Add a row for every change on the day it is made. Keep failed attempts.
 | 2026-12-29 | The first chart reader left one slice out of each pie | Thin slices and white borders | Look slightly further along and beside the leader line; list anything not matched | 6 of 8 values | 8 of 8 values on PDF page 75, all correct | Yes |
 | 2026-12-29 | Search previews could put a row under the wrong heading | Skipped rows were not marked | Show each row's own heading, and "..." where rows are skipped | - | - | Yes |
 | 2026-12-29 | First check of the model with the MCP tools | - | Nothing | - | 6 of 6 trial questions outside the 30 (smoke test, not a project result). Two name the region to read, and two are ones the pipeline got wrong earlier | - |
+| 2026-12-29 | Checker tried on the 24 answers given in pipeline run 3 (no new model run) | It checks that numbers are in the report, not that they are the right ones | Nothing | - | Stopped 2 of 9 wrong answers (`calculation-01`, `calculation-03`: sums done without the calculator) and 1 of 15 right ones (`lookup-09`: right number, wrong pages cited). 7 wrong answers passed | - |
 
 Search scores count the 27 answerable development questions. A hit means every number the
 answer needs is in the top 3 regions; numbers of four or more digits may come from any page.

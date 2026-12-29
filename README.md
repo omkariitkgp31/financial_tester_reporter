@@ -31,7 +31,7 @@ Search was tuned on these questions, so these are not final scores. The locked t
 | 3. Write the questions (30 development, 20 locked) | 30 development questions done, checked by an AI assistant but not by a person; locked set not written |
 | 4. Extraction and BM25 search | Done |
 | 5. Fixed pipeline (baseline) | Done: 17 of 30 on the development questions |
-| 6. MCP tools, then the agent | Four tools and their MCP server done; agent next |
+| 6. MCP tools, then the agent | Tools, MCP server and checker done; agent loop next |
 | 7. Compare, then fix the biggest failure group | Not started |
 | 8. Locked test and final results | Not started |
 
@@ -78,6 +78,19 @@ uv run python scripts/check_tools.py build/infosys.jsonl infosys-ar-25.pdf
 
 The first command waits for an MCP client. The second starts the server itself and checks that the
 model can use it (the model server must be running).
+
+## The checker
+
+`finagent/checker.py` tests an answer by rule, without a model: every number must be printed on a
+cited page, or be calculated from numbers that are. It proves a number is in the report, not that it
+answers the question, so a value from the wrong column, year or company passes.
+
+```
+uv run python -m finagent.checker infosys-ar-25.pdf data/dev/questions.jsonl results/pipeline-dev-3.jsonl
+```
+
+On the pipeline's 24 saved answers it stopped 2 of the 9 wrong ones, and 1 of the 15 right ones,
+which cited the wrong pages.
 
 ## Rules for a fair test
 

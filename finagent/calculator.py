@@ -19,8 +19,8 @@ class CalculatorError(ValueError):
     """The expression is not plain arithmetic, or has no usable result."""
 
 
-def calculate(expression):
-    """Return the result as a float, or raise CalculatorError."""
+def parse(expression):
+    """The expression as a syntax tree, with commas and typed signs tidied. Nothing is run."""
     if not isinstance(expression, str) or not expression.strip():
         raise CalculatorError("empty expression")
     if len(expression) > MAX_LENGTH:
@@ -30,9 +30,16 @@ def calculate(expression):
     # Drop thousands commas, Indian (1,62,990) or Western (162,990), but not a stray "1,2".
     text = re.sub(r"(?<![\d.])\d{1,3}(?:,\d{2,3})*,\d{3}(?!\d|,\d)", lambda m: m[0].replace(",", ""), text)
     try:
-        result = _value(ast.parse(text, mode="eval").body)
+        return ast.parse(text, mode="eval").body
     except SyntaxError:
         raise CalculatorError(f"not valid arithmetic: {expression}") from None
+
+
+def calculate(expression):
+    """Return the result as a float, or raise CalculatorError."""
+    tree = parse(expression)
+    try:
+        result = _value(tree)
     except ZeroDivisionError:
         raise CalculatorError("division by zero") from None
     except OverflowError:
