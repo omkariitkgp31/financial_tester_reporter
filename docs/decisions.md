@@ -4,7 +4,7 @@
 
 | Decision | Choice | Status | Reason |
 |---|---|---|---|
-| Control flow | LangGraph | Starting choice | Retries, limits and state are explicit |
+| Control flow | LangGraph | Built | Retries, limits and state are explicit |
 | Tool access | MCP server: `search_report`, `read_table`, `read_chart`, `calculate` | Built | Tools can be tested alone and reused |
 | Search | BM25 over table rows and paragraphs, later compared with BM25 + dense | Built | Evidence in the top 3 for 21 of 27 development questions, against 6 for plain BM25 |
 | Model replies | A JSON form with a true/false `found` box, every box explained in the prompt | Starting choice | A `status` box made the model say "cannot tell" to questions it had answered correctly |
@@ -20,6 +20,9 @@
 | Search tool results | Top 3, as in the pipeline, but tables show only matching rows | Chosen | Keeps the search equal in both systems, and leaves room for several steps in 8,192 tokens |
 | Chart values | Match by position and colour; report "could not match" when unsure | Chosen | The model cannot see images, and a wrong match would look like a fact |
 | Agent's extra evidence | `read_table` and `read_chart` read the PDF again; the pipeline only gets the extracted text | Chosen | Part of what an agent with tools gains. The comparison must say that this, not only the agent's choices, may explain a difference |
-| Limits | 2 retries, 8 tool calls per question | Proposed | Prevents endless loops |
+| Limits | 2 retries, 8 tool calls per question, retries included | Built | Prevents endless loops |
+| Repeated tool call | Not carried out, but counted. The model is told the result is above | Built | The answer would be the same, and counting it keeps the limit firm |
+| Long conversations | Oldest tool results are cut to their headings above about 6,000 tokens | Built | Ollama silently drops the start of a conversation that is too long. No development question reached this |
+| Agent's time | Whole question, tools included; the pipeline's is model time only | Chosen | Counts against the agent, and the pipeline's search takes very little time |
 | Systems compared | Pipeline; pipeline + checker; agent + checker | Proposed | Separates the checker's effect from the agent's |
 | Locked test | Freeze the code, then 3 runs in one session | Proposed | Shows variation without tuning between runs. Three pipeline development runs gave identical replies, so expect little or no variation from the pipeline |

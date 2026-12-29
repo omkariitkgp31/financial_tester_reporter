@@ -25,6 +25,9 @@ Add a row for every change on the day it is made. Keep failed attempts.
 | 2026-12-29 | Search previews could put a row under the wrong heading | Skipped rows were not marked | Show each row's own heading, and "..." where rows are skipped | - | - | Yes |
 | 2026-12-29 | First check of the model with the MCP tools | - | Nothing | - | 6 of 6 trial questions outside the 30 (smoke test, not a project result). Two name the region to read, and two are ones the pipeline got wrong earlier | - |
 | 2026-12-29 | Checker tried on the 24 answers given in pipeline run 3 (no new model run) | It checks that numbers are in the report, not that they are the right ones | Nothing | - | Stopped 2 of 9 wrong answers (`calculation-01`, `calculation-03`: sums done without the calculator) and 1 of 15 right ones (`lookup-09`: right number, wrong pages cited). 7 wrong answers passed | - |
+| 2026-12-30 | The model did not load: "unable to allocate CUDA_Host buffer" | Other apps were using most of the memory | Nothing; it loaded on a later try | - | - | - |
+| 2026-12-30 | First agent run on 12 trial questions outside the 30 (`data/trial/questions.jsonl`) | Wrong: gave Infosys's revenue for Wipro, and named a business segment when asked for a region | Nothing, so the first development run tests the design as planned | - | 10/12 (not a project result) | - |
+| 2026-12-30 | First agent run on the 30 development questions | See "Agent, first development run" below | The agent instead of the pipeline | 17/30 | 25/30 | Yes |
 
 Search scores count the 27 answerable development questions. A hit means every number the
 answer needs is in the top 3 regions; numbers of four or more digits may come from any page.
@@ -47,3 +50,33 @@ but its timing is not usable because of cached prompts.
 | Wrong company: gave the Infosys figure for TCS | 1 | unanswerable-02 |
 
 The marking rules were pushed before run 1 and have not changed. `lookup-08` stays wrong under them.
+
+## Agent, first development run
+
+`results/agent-dev-1.jsonl`, on a freshly started server, with the code committed beforehand (082a583).
+25 of 30 correct, 4 wrong, 1 missed. Median 22.2 s, 4,562.5 tokens in and 165.5 out; 80 tool calls in
+total, median 2. Other apps were open, so the times are not official. One run only: repeatability is not
+yet known.
+
+Against pipeline run 3, nine questions went from not correct to correct (lookup-02, -05, -06, -08,
+calculation-01, -03, two-place-01, -03, -04) and one the other way (calculation-07).
+
+| Remaining failure | What happened |
+|---|---|
+| calculation-04 | Gave the growth in crore (216); the expected answer is a percentage. The question does not say which, but the marking stays as it is |
+| calculation-07 | Averaged four yearly growth rates instead of using the compound rate. The checker stopped it (13.12%), so it became "can't tell". The pipeline got this right |
+| chart-05 | Took the 16,384 shares held today as the number after the 2007 bonus issue |
+| two-place-02 | Used the number of shares as the number of employees |
+| unanswerable-02 | Searched for "operating margin" without "TCS", then gave Infosys's margin as TCS's |
+
+What the checker did: five questions had a failed check. In two it only corrected the cited page
+(lookup-05, two-place-04). In calculation-05 it led to a right answer after a wrong one (35.6%, then
+28.9%). In calculation-07 it turned a wrong answer into "can't tell". In two-place-02 the answer stayed
+wrong. Without the checker the same run would have scored 24.
+
+Pipeline + checker, worked out from saved results without a model run: 16 of 30 correct, 7 wrong, 7
+missed. The checker can only turn an answer into "can't tell" there, because the pipeline never retries.
+
+Limits of this comparison: `lookup-02` was answered from a sideways table that the pipeline only has as
+jumbled text, through a hint added to the tools because of that same question. The other eight gains came
+from searching again, better search words, reading a whole table or using the calculator.

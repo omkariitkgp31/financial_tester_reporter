@@ -9,20 +9,21 @@ result is a valid outcome and will be published too.
 
 ## Status
 
-The fixed pipeline works and its baseline is saved. The agent has not been built, so there is no
-comparison yet.
+Both systems work. On the development questions the agent got 25 of 30 right and the pipeline 17, but
+the agent took about 3 times as long and read about 5 times as many tokens.
 
-| Development questions (n = 30) | Fixed pipeline | Agent |
+| Development questions (n = 30) | Fixed pipeline (run 3) | Agent (run 1) |
 |---|---|---|
-| Correct | 17 (57%) | - |
-| Wrong answers given | 9 | - |
-| Missed ("can't tell" or an error) | 4 | - |
-| Correct "can't tell" | 2 of 3 | - |
-| All evidence in the top 3 | 21 of 27 | - |
-| Median seconds per question | 6.5 | - |
-| Median tokens per question (in / out) | 893 / 46.5 | - |
+| Correct | 17 (57%) | 25 (83%) |
+| Wrong answers given | 9 | 4 |
+| Missed ("can't tell" or an error) | 4 | 1 |
+| Correct "can't tell" | 2 of 3 | 2 of 3 |
+| Median tool calls per question | - | 2 |
+| Median seconds per question | 6.5 | 22.2 |
+| Median tokens per question (in / out) | 893 / 46.5 | 4,562.5 / 165.5 |
 
-Search was tuned on these questions, so these are not final scores. The locked test decides.
+These are not final scores. Search was tuned on these questions, one tool feature was prompted by one
+of them, and the agent has been run on them only once. The locked test decides.
 
 | Phase | State |
 |---|---|
@@ -31,7 +32,7 @@ Search was tuned on these questions, so these are not final scores. The locked t
 | 3. Write the questions (30 development, 20 locked) | 30 development questions done, checked by an AI assistant but not by a person; locked set not written |
 | 4. Extraction and BM25 search | Done |
 | 5. Fixed pipeline (baseline) | Done: 17 of 30 on the development questions |
-| 6. MCP tools, then the agent | Tools, MCP server and checker done; agent loop next |
+| 6. MCP tools, then the agent | Done: 25 of 30 on the development questions, first run |
 | 7. Compare, then fix the biggest failure group | Not started |
 | 8. Locked test and final results | Not started |
 
@@ -91,6 +92,22 @@ uv run python -m finagent.checker infosys-ar-25.pdf data/dev/questions.jsonl res
 
 On the pipeline's 24 saved answers it stopped 2 of the 9 wrong ones, and 1 of the 15 right ones,
 which cited the wrong pages.
+
+## The agent
+
+`finagent/agent.py` is a LangGraph loop around the same model:
+
+1. **Think:** the model asks for a tool, or says it is ready.
+2. **Act:** code calls the tool over MCP. At most 8 calls per question, retries included.
+3. **Answer:** the model fills in the same form as in the pipeline.
+4. **Check:** the checker passes it, or the model is told what is wrong and tries again, at most twice.
+   After that the answer is "can't tell".
+
+```
+uv run python -m finagent.agent --ask "What was revenue in FY25?" build/infosys.jsonl infosys-ar-25.pdf
+```
+
+This prints every step. Results files keep the steps too.
 
 ## Rules for a fair test
 
